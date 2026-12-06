@@ -596,6 +596,7 @@ alias bton='sudo systemctl start bluetooth && bluetoothctl power on && bluetooth
 alias btof='sudo systemctl stop bluetooth && sleep 2 && awesome-client "awesome.restart()"'
 alias btonPrev01='sudo systemctl start bluetooth && sleep 1 && n=10; for ((i=1;i<=$n;i++)); do if $(bluetoothctl connect FC:A8:9A:94:AC:44 | grep -q "Connection successful"); then echo "OK"; break; else echo "wait ($i/$n)"; sleep 1; fi; done;'
 alias btofPrev01='sudo systemctl stop bluetooth'
+alias btop='btop -l'
 # alias tunscr='ssh -nN -R 0.0.0.0:41443:172.20.0.1:443 -R 0.0.0.0:41080:172.20.0.1:80 scr'
 alias tunscr='ssh -nN -R 0.0.0.0:41443:172.20.0.1:443 scr'
 alias tunaym='ssh -L 19443:0.0.0.0:443 -L 19080:0.0.0.0:80 -L 19880:0.0.0.0:8080 -L 28267:172.29.0.1:48267 sam2'
@@ -665,7 +666,8 @@ alias wr='_wr'
 function _wr {
 	PAR1=$1
 	if [ "$PAR1" == "" ]; then
-		PAR1=Opalenica,%20Poland
+		# PAR1=Opalenica,%20Poland
+		PAR1=Katowice,%20Poland
 	fi
 	curl -4 https://en.wttr.in/${PAR1}?qF3
 }
@@ -1507,7 +1509,7 @@ function _synch_project_mode {
 		_hashed_remove_in_projects
 		echo ;
 		COMMAND=(rsync -avzh --no-perms --omit-dir-times --omit-link-times --exclude='.git' --exclude='CVS' --exclude='*_scmignore*' $vSrc $vTrg)
-		COMMAND_CFG=(rsync -a ${vSrc}htdocs/cfg/${vCfg} ${vTrg}htdocs/cfg/cfg_scmignore.php5)
+		COMMAND_CFG=(rsync -a --no-perms ${vSrc}htdocs/cfg/${vCfg} ${vTrg}htdocs/cfg/cfg_scmignore.php5)
 		echo ::COMMAND: "${COMMAND[@]}" ; echo ::COMMAND_CFG: "${COMMAND_CFG[@]}" ;
 		echo ;
 		# return
