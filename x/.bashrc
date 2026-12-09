@@ -406,6 +406,8 @@ alias doki_size='docker images --format table | head -n 1 && docker images --for
 
 alias ha_status='systemctl status haproxy'
 alias has='ha_status'
+alias ha_test='/usr/sbin/haproxy -c -V -f /etc/haproxy/haproxy.cfg'
+alias hat='ha_test'
 alias ha_config='cat /etc/haproxy/haproxy.cfg'
 alias hac='ha_config'
 alias ha_vi='vi /etc/haproxy/haproxy.cfg'
